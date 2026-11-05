@@ -184,8 +184,8 @@ input type:touchpad {
 
 input type:keyboard {
     xkb_layout us
-    repeat_rate 100
-    repeat_delay 300
+    repeat_rate 80
+    repeat_delay 400
 }
 
 input type:pointer {

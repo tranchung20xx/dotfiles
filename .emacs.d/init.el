@@ -42,10 +42,12 @@
     (load-theme 'gruber-darker t)))
 
 (use-package move-text
+  :defer t
   :bind (("M-p" . move-text-up)
          ("M-n" . move-text-down)))
 
 (use-package multiple-cursors
+  :defer t
   :bind (("C-S-c C-S-c" . mc/edit-lines)
          ("C->"         . mc/mark-next-like-this)
          ("C-<"         . mc/mark-previous-like-this)

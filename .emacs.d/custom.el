@@ -50,6 +50,13 @@
  '(indent-tabs-mode nil)
  '(make-backup-files nil)
  '(minibuffer-electric-default-mode t)
+ '(package-selected-packages
+   '(cmake-mode company company-shell d-mode dired-subtree dtrt-indent
+                ghostel go-mode groovy-mode gruber-darker-theme
+                gtags-mode json-mode magit markdown-mode meson-mode
+                mouse-on-link-p move-text multiple-cursors ninja-mode
+                paredit qml-mode rust-mode typescript-mode yaml-mode
+                yasnippet))
  '(prog-mode-hook '(whitespace-mode))
  '(ring-bell-function 'ignore)
  '(show-paren-mode t)

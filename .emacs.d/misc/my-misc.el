@@ -12,21 +12,6 @@
 (keymap-global-set "M-c" #'capitalize-dwim)
 
 ;;; Fido/icomplete enhancement — directory & match highlighting
-
-(defgroup my-icomplete-faces nil
-  "Faces for custom icomplete/fido highlighting."
-  :group 'icomplete)
-
-(defface icomplete-dir
-  '((t :inherit font-lock-keyword-face))
-  "Face for directory entries in icomplete."
-  :group 'my-icomplete-faces)
-
-(defface icomplete-determined
-  '((t :inherit shadow))
-  "Face for the determined (sole/bracketed) match in icomplete."
-  :group 'my-icomplete-faces)
-
 (defconst my/icomplete--buf-tag-re "<[^>]+>\\'"
   "Regexp matching buffer uniquification tags like <dir>.")
 
@@ -50,7 +35,7 @@ the minibuffer so that `completion-metadata' is only called once."
 ;; Minibuffer input: highlight the directory prefix typed so far
 
 (defun my/mb-setup ()
-  "Overlay the directory prefix in minibuffer input with `icomplete-dir' face."
+  "Overlay the directory prefix in minibuffer input with a directory face."
   ;; Always reset the cache at session start -- minibuffer buffers are reused,
   ;; so a stale value from the previous session would contaminate this one.
   (setq-local my/icomplete--cached-category 'unset)
@@ -76,7 +61,7 @@ the minibuffer so that `completion-metadata' is only called once."
               ;; in the reused minibuffer buffer.
               (remove-hook 'after-change-functions update t)
               (remove-hook 'minibuffer-exit-hook cleanup t)))
-      (overlay-put ov 'face 'icomplete-dir)
+      (overlay-put ov 'face 'font-lock-function-name-face)
       (overlay-put ov 'priority 100)
       (add-hook 'after-change-functions update nil t)
       (add-hook 'minibuffer-exit-hook cleanup nil t)
@@ -85,7 +70,6 @@ the minibuffer so that `completion-metadata' is only called once."
 (add-hook 'minibuffer-setup-hook #'my/mb-setup)
 
 ;; Completion candidates: highlight directory prefixes & determined match
-
 (defun my/icomplete--highlight-candidate (s pos cand is-buf)
   "Highlight directory part of CAND found at POS in string S.
 If IS-BUF is non-nil, also highlight <dir> uniquification tags.
@@ -99,9 +83,9 @@ Return position past the candidate, or nil if CAND is not found."
            (base (if tag-beg (substring cand 0 tag-beg) cand))
            (dir-len (length (or (file-name-directory base) ""))))
       (when (> dir-len 0)
-        (add-face-text-property m (+ m dir-len) 'icomplete-dir t s))
+        (add-face-text-property m (+ m dir-len) 'font-lock-function-name-face t s))
       (when tag-beg
-        (add-face-text-property (+ m tag-beg) (+ m len) 'icomplete-dir t s))
+        (add-face-text-property (+ m tag-beg) (+ m len) 'font-lock-function-name-face t s))
       (+ m len))))
 
 (defun my/icomplete-dir-annotate (s)
@@ -122,7 +106,7 @@ Return position past the candidate, or nil if CAND is not found."
         (when (memq ch '(?\[ ?\())
           (let ((end (string-search (if (eq ch ?\[) "]" ")") s 1)))
             (when end
-              (add-face-text-property 1 end 'icomplete-determined nil s)))))))
+              (add-face-text-property 1 end 'shadow nil s)))))))
   s)
 
 (advice-add 'icomplete-completions :filter-return #'my/icomplete-dir-annotate)
@@ -132,7 +116,6 @@ Return position past the candidate, or nil if CAND is not found."
           (lambda ()
             (unless (string-suffix-p "/" (buffer-name))
               (rename-buffer (concat (buffer-name) "/") t))))
-
 
 (defun my/smart-electric-indent (_)
   (let ((ppss (syntax-ppss)))
