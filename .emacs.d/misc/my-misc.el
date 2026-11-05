@@ -158,13 +158,5 @@ Return position past the candidate, or nil if CAND is not found."
     (unless (string-empty-p choice)
       (find-file (expand-file-name choice default-directory)))))
 
-(defun my/compilation-filter-xterm-color (f proc string)
-  (funcall f proc (if (fboundp 'xterm-color-filter)
-                      (xterm-color-filter string)
-                    string)))
-
-(with-eval-after-load 'compile
-  (advice-add 'compilation-filter :around #'my/compilation-filter-xterm-color))
-
 (provide 'my-misc)
 ;;; my-misc.el ends here

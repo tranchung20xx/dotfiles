@@ -3,7 +3,7 @@
 ;;  https://github.com/rexim/dotfiles
 
 (setq native-comp-async-report-warnings-errors 'silent
-        native-comp-compiler-options '("-O3" "-mtune=znver4" "-march=znver4" "-g0" "-fno-omit-frame-pointer")
+        native-comp-compiler-options '("-O2" "-mtune=znver4" "-march=znver4" "-g0" "-fno-omit-frame-pointer")
         native-comp-driver-options   '("-Wl,-z,pack-relative-relocs" "-Wl,-O2" "-Wl,--as-needed")
         package-native-compile t)
 

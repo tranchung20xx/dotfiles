@@ -194,15 +194,15 @@ input type:pointer {
     # pointer_accel 0
 }
 
-input type:tablet_tool {
-    # center align 4:3 tablet to 16:10 screen
-    map_from_region 0x0.0833 1x0.9167
-}
+# input type:tablet_tool {
+#     # center align 4:3 tablet to 16:10 screen
+#     map_from_region 0x0.0833 1x0.9167
+# }
 
-# xp pen gs403 star
-input "10429:2323:Hanvon_ugee_4_inch_PenTablet_Pen" {
-    # left_handed enabled
-}
+# # xp pen gs403 star
+# input "10429:2323:Hanvon_ugee_4_inch_PenTablet_Pen" {
+#     # left_handed enabled
+# }
 
 # 81-float-this-window.conf
 ### tOTALLY ai sLops

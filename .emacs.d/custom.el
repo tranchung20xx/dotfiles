@@ -35,7 +35,6 @@
  '(dired-omit-files "\\`[.]?#\\|\\`[.][.]?\\'\\|^\\..+$")
  '(dired-recursive-copies 'always)
  '(disabled-command-function 'ignore t)
- '(display-line-numbers-grow-only t)
  '(duplicate-line-final-position -1)
  '(eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
  '(electric-pair-mode t)
@@ -47,24 +46,19 @@
  '(global-eldoc-mode nil)
  '(global-so-long-mode t)
  '(grep-find-command '("rg --no-heading --color=never -nSe ''" . 37))
- '(icomplete-compute-delay 0)
+ '(icomplete-compute-delay 0.05)
  '(indent-tabs-mode nil)
  '(make-backup-files nil)
  '(minibuffer-electric-default-mode t)
- '(package-selected-packages
-   '(cmake-mode company company-shell d-mode dired-subtree dtrt-indent
-                dts-mode ghostel ghostel-compile go-mode groovy-mode
-                gtags-mode json-mode kconfig-mode lua-mode magit
-                markdown-mode meson-mode move-text multiple-cursors
-                ninja-mode paredit qml-mode rust-mode typescript-mode
-                xterm-color yaml-mode yasnippet))
  '(prog-mode-hook '(whitespace-mode))
  '(ring-bell-function 'ignore)
  '(show-paren-mode t)
  '(tab-width 4)
  '(text-mode-hook '(whitespace-mode text-mode-hook-identify))
  '(treesit-enabled-modes t)
+ '(treesit-font-lock-level 2)
  '(use-short-answers t)
+ '(warning-suppress-types '((files)))
  '(whitespace-style
    '(face trailing tabs spaces newline empty indentation space-after-tab
           space-before-tab space-mark tab-mark)))
