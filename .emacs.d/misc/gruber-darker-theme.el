@@ -1,4 +1,4 @@
-;;; gruber-darker-theme.el --- Gruber Darker color theme for Emacs 24.
+;;; gruber-darker-theme.el --- Gruber Darker color theme for Emacs 24.  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2013-2016 Alexey Kutepov a.k.a rexim
 ;; Copyright (C) 2009-2010 Jason R. Blevins
@@ -394,6 +394,25 @@
    `(term-color-magenta ((t (:foreground ,gruber-darker-wisteria :background ,gruber-darker-wisteria))))
    `(term-color-cyan ((t (:foreground ,gruber-darker-quartz :background ,gruber-darker-quartz))))
    `(term-color-white ((t (:foreground ,gruber-darker-fg :background ,gruber-darker-white))))
+
+   ;; ghostel
+   `(ghostel-color-black ((t (:foreground ,gruber-darker-bg+3))))
+   `(ghostel-color-red ((t (:foreground ,gruber-darker-red-1))))
+   `(ghostel-color-green ((t (:foreground ,gruber-darker-green))))
+   `(ghostel-color-yellow ((t (:foreground ,gruber-darker-brown))))
+   `(ghostel-color-blue ((t (:foreground ,gruber-darker-niagara-1))))
+   `(ghostel-color-magenta ((t (:foreground ,gruber-darker-wisteria))))
+   `(ghostel-color-cyan ((t (:foreground ,gruber-darker-quartz))))
+   `(ghostel-color-white ((t (:foreground ,gruber-darker-fg))))
+
+   `(ghostel-color-bright-black ((t (:foreground ,gruber-darker-bg+4))))
+   `(ghostel-color-bright-red ((t (:foreground ,gruber-darker-red+1))))
+   `(ghostel-color-bright-green ((t (:foreground ,gruber-darker-green))))
+   `(ghostel-color-bright-yellow ((t (:foreground ,gruber-darker-yellow))))
+   `(ghostel-color-bright-blue ((t (:foreground ,gruber-darker-niagara))))
+   `(ghostel-color-bright-magenta ((t (:foreground ,gruber-darker-wisteria))))
+   `(ghostel-color-bright-cyan ((t (:foreground ,gruber-darker-quartz))))
+   `(ghostel-color-bright-white ((t (:foreground ,gruber-darker-white))))
 
    ;; company-mode
    `(company-tooltip ((t (:foreground ,gruber-darker-fg :background ,gruber-darker-bg+1))))

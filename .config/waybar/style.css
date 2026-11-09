@@ -1,6 +1,16 @@
+/* ---------- colors ---------- */
+@define-color gray  #64727D;
+@define-color red   #f53c3c;
+@define-color coral #eb4d4b;
+@define-color blue  #2980b9;
+@define-color green #2ecc71;
+@define-color steel #90b1b1;
+
+/* ---------- base ---------- */
 * {
     font-size: 26px;
     font-family: 'Iosevka', 'Symbols Nerd Font';
+    min-height: 0;
 }
 
 window#waybar {
@@ -19,10 +29,6 @@ button:hover {
     box-shadow: inset 0 -0.12em #ffffff;
 }
 
-#wireplumber:hover {
-    background-color: #a37800;
-}
-
 #workspaces button {
     padding: 0 0.2em;
     background-color: transparent;
@@ -31,41 +37,6 @@ button:hover {
 
 #workspaces button:hover {
     background: rgba(0, 0, 0, 0.2);
-}
-
-#workspaces button.focused {
-    background-color: #64727D;
-    box-shadow: inset 0 -0.12em #ffffff;
-}
-
-#workspaces button.urgent {
-    background-color: #eb4d4b;
-}
-
-#mode {
-    background-color: #64727D;
-    box-shadow: inset 0 -0.12em #ffffff;
-}
-
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#mpd {
-    padding: 0 0.38em;
-    color: #ffffff;
 }
 
 #window,
@@ -81,20 +52,48 @@ button:hover {
     margin-right: 0;
 }
 
-#clock {
-    background-color: #64727D;
+/* ---------- shared module style ---------- */
+#clock, #battery, #cpu, #memory, #disk, #temperature, #backlight,
+#network, #pulseaudio, #wireplumber, #custom-media, #tray, #mode,
+#idle_inhibitor, #scratchpad, #power-profiles-daemon, #mpd {
+    padding: 0 0.38em;
+    color: #ffffff;
 }
 
-#battery {
-    background-color: #ffffff;
+/* dark text on light backgrounds */
+#battery, #cpu, #pulseaudio, #wireplumber, #keyboard-state,
+#power-profiles-daemon.power-saver {
     color: #000000;
 }
 
-#battery.charging,
-#battery.plugged {
+/* white text again on their dark states */
+#battery.charging, #battery.plugged, #pulseaudio.muted {
     color: #ffffff;
-    background-color: #26A65B;
 }
+
+/* ---------- shared backgrounds ---------- */
+#workspaces button.focused, #mode, #clock { background-color: @gray; }
+#workspaces button.focused, #mode        { box-shadow: inset 0 -0.12em #ffffff; }
+
+#power-profiles-daemon.performance,
+#network.disconnected,
+#pulseaudio.muted { background-color: @red; }
+
+#workspaces button.urgent,
+#temperature.critical,
+#tray > .needs-attention { background-color: @coral; }
+
+#network, #tray,
+#power-profiles-daemon.balanced { background-color: @blue; }
+
+#cpu, #power-profiles-daemon.power-saver { background-color: @green; }
+
+#backlight, #wireplumber.muted { background-color: @steel; }
+
+/* ---------- individual modules ---------- */
+#battery { background-color: #ffffff; }
+
+#battery.charging, #battery.plugged { background-color: #26A65B; }
 
 @keyframes blink {
     to {
@@ -104,83 +103,36 @@ button:hover {
 }
 
 #battery.critical:not(.charging) {
-    background-color: #f53c3c;
+    background-color: @red;
     color: #ffffff;
-    animation-name: blink;
-    animation-duration: 3s;
-    animation-timing-function: steps(1);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+    animation: blink 3s steps(1) infinite alternate;
 }
 
 #power-profiles-daemon {
-    padding-right: 0.58em;
-    padding-left: 0.58em;
+    padding: 0 0.58em;
+    margin: -0.1em 0;   /* trims its extra height; tune this value */
+    border: none;
+    outline: none;
 }
 
-#power-profiles-daemon.performance {
-    background-color: #f53c3c;
-    color: #ffffff;
+#power-profiles-daemon * {
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border: none;
 }
 
-#power-profiles-daemon.balanced {
-    background-color: #2980b9;
-    color: #ffffff;
-}
+label:focus { background-color: #000000; }
 
-#power-profiles-daemon.power-saver {
-    background-color: #2ecc71;
-    color: #000000;
-}
+#memory      { background-color: #9b59b6; }
+#disk        { background-color: #964B00; }
+#temperature { background-color: #f0932b; }
+#pulseaudio  { background-color: #fff0f5; }
+#wireplumber { background-color: #f1c40f; }
 
-label:focus {
-    background-color: #000000;
-}
+#wireplumber:hover { background-color: #a37800; }
 
-#cpu {
-    background-color: #2ecc71;
-    color: #000000;
-}
-
-#memory {
-    background-color: #9b59b6;
-}
-
-#disk {
-    background-color: #964B00;
-}
-
-#backlight {
-    background-color: #90b1b1;
-}
-
-#network {
-    background-color: #2980b9;
-}
-
-#network.disconnected {
-    background-color: #f53c3c;
-}
-
-#pulseaudio {
-    background-color: #fff0f5;
-    color: #000000;
-}
-
-#pulseaudio.muted {
-    background-color: #f53c3c;
-    color: #ffffff;
-}
-
-#wireplumber {
-    background-color: #f1c40f;
-    color: #000000;
-}
-
-#wireplumber.muted {
-    background-color: #90b1b1;
-    color: #2a5c45;
-}
+#wireplumber.muted { color: #2a5c45; }
 
 #custom-media {
     background-color: #66cc99;
@@ -188,35 +140,11 @@ label:focus {
     min-width: 3.85em;
 }
 
-#temperature {
-    background-color: #f0932b;
-}
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
 
-#temperature.critical {
-    background-color: #eb4d4b;
-}
-
-#tray {
-    background-color: #2980b9;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
-}
-
-#idle_inhibitor {
-    background-color: #2d3436;
-}
-
-#idle_inhibitor.activated {
-    background-color: #ecf0f1;
-    color: #2d3436;
-}
+#idle_inhibitor           { background-color: #2d3436; }
+#idle_inhibitor.activated { background-color: #ecf0f1; color: #2d3436; }
 
 #language {
     background: #00b093;
@@ -228,45 +156,25 @@ label:focus {
 
 #keyboard-state {
     background: #97e1ad;
-    color: #000000;
     padding: 0;
     margin: 0 0.2em;
     min-width: 0.6em;
 }
 
-#keyboard-state > label {
-    padding: 0 0.2em;
-}
+#keyboard-state > label        { padding: 0 0.2em; }
+#keyboard-state > label.locked { background: rgba(0, 0, 0, 0.2); }
 
-#keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
-}
+#scratchpad        { background: rgba(0, 0, 0, 0.2); }
+#scratchpad.empty  { background-color: transparent; }
 
-#scratchpad {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad.empty {
-    background-color: transparent;
-}
-
-#privacy {
-    padding: 0;
-}
+/* ---------- privacy ---------- */
+#privacy { padding: 0; }
 
 #privacy-item {
     padding: 0 0.2em;
     color: white;
 }
 
-#privacy-item.screenshare {
-    background-color: #cf5700;
-}
-
-#privacy-item.audio-in {
-    background-color: #1ca000;
-}
-
-#privacy-item.audio-out {
-    background-color: #0069d4;
-}
+#privacy-item.screenshare { background-color: #cf5700; }
+#privacy-item.audio-in    { background-color: #1ca000; }
+#privacy-item.audio-out   { background-color: #0069d4; }

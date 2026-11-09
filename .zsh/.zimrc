@@ -55,3 +55,4 @@ zmodule zsh-users/zsh-history-substring-search
 # performance: ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 # zmodule zsh-users/zsh-autosuggestions
 
+zmodule zpm-zsh/clipboard

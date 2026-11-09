@@ -12,10 +12,6 @@
   :config
   (load custom-file 'noerror 'nomessage)
 
-  :bind
-  (("C-," . duplicate-dwim)
-   ("C-x C-g" . find-file-at-point))
-
   :hook
   (before-save . delete-trailing-whitespace)
   (emacs-startup . (lambda ()
@@ -39,7 +35,14 @@
     :ensure nil
     :load-path "~/.emacs.d/misc"
     :config
-    (load-theme 'gruber-darker t)))
+    (load-theme 'gruber-darker t))
+
+  (use-package my-icomplete-highlight
+    :ensure nil
+    :load-path "~/.emacs.d/misc"
+    :after icomplete
+    :config
+    (my/icomplete-highlight-mode 1)))
 
 (use-package move-text
   :defer t
@@ -109,8 +112,9 @@
 
 (use-package dtrt-indent
   :defer t
-  :custom (dtrt-indent-lighter "")
-  :hook (prog-mode . dtrt-indent-mode))
+  :custom
+  (dtrt-indent-lighter "")
+  (dtrt-indent-global-mode t))
 
 (use-package dired-subtree
   :ensure t
@@ -137,6 +141,7 @@
 (use-package typescript-mode :defer t)
 
 (use-package ghostel
+  :defer t
   :hook (after-init . ghostel-compile-global-mode)
   :custom
   (ghostel-compile-global-mode-excluded-modes nil))
