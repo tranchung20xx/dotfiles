@@ -120,11 +120,8 @@
   :ensure t
   :after dired
   :config
-  (bind-key "<tab>" #'dired-subtree-toggle dired-mode-map)
-  (bind-key "<backtab>" #'dired-subtree-cycle dired-mode-map)
-  ;; (define-key dired-mode-map (kbd "i") #'dired-subtree-insert)
-  ;; (define-key dired-mode-map (kbd ";") #'dired-subtree-remove)
-)
+  (bind-key "<tab>" #'dired-subtree-insert dired-mode-map)
+  (bind-key "<backtab>" #'dired-subtree-remove dired-mode-map))
 
 (use-package d-mode          :defer t)
 (use-package go-mode         :defer t)
@@ -145,6 +142,9 @@
   :hook (after-init . ghostel-compile-global-mode)
   :custom
   (ghostel-compile-global-mode-excluded-modes nil))
+
+(use-package devdocs
+  :defer t)
 
 (when (file-directory-p "~/.emacs.d/misc")
   (use-package my-misc

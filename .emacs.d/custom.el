@@ -4,6 +4,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(auth-source-save-behavior nil)
  '(auto-revert-verbose nil)
  '(auto-save-list-file-prefix nil)
  '(c-basic-offset 4)
@@ -31,7 +32,6 @@
  '(dired-copy-dereference t)
  '(dired-do-revert-buffer 'dired-directory-changed-p)
  '(dired-dwim-target t)
- '(dired-kill-when-opening-new-dired-buffer t)
  '(dired-listing-switches "-alhv" nil nil "Customized with use-package dired")
  '(dired-omit-files "\\`[.]?#\\|\\`[.][.]?\\'\\|^\\..+$")
  '(dired-recursive-copies 'always)
@@ -51,12 +51,12 @@
  '(make-backup-files nil)
  '(minibuffer-electric-default-mode t)
  '(package-selected-packages
-   '(cmake-mode company company-shell d-mode dired-subtree dtrt-indent
-                ghostel go-mode groovy-mode gruber-darker-theme
-                gtags-mode json-mode magit markdown-mode meson-mode
-                mouse-on-link-p move-text multiple-cursors ninja-mode
-                paredit qml-mode rust-mode typescript-mode yaml-mode
-                yasnippet))
+   '(cmake-mode company company-shell d-mode devdocs dired-subtree
+                dtrt-indent ghostel go-mode groovy-mode
+                gruber-darker-theme gtags-mode json-mode magit
+                markdown-mode meson-mode mouse-on-link-p move-text
+                multiple-cursors ninja-mode paredit qml-mode rust-mode
+                typescript-mode yaml-mode yasnippet))
  '(prog-mode-hook '(whitespace-mode))
  '(ring-bell-function 'ignore)
  '(safe-local-variable-values '((eval when (fboundp 'rainbow-mode) (rainbow-mode 1))))
@@ -65,7 +65,6 @@
  '(tab-width 4)
  '(text-mode-hook '(whitespace-mode text-mode-hook-identify))
  '(treesit-enabled-modes t)
- '(treesit-font-lock-level 2)
  '(use-short-answers t)
  '(warning-suppress-types '((files)))
  '(whitespace-style

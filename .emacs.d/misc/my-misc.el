@@ -4,7 +4,7 @@
 (keymap-global-unset "C-x C-z")
 (keymap-global-unset "C-z")
 ;; (keymap-global-set "C-x p g" #'grep)
-(keymap-global-set "C-x C-d" #'ffap) ;; We have C-x d, you know
+(keymap-global-set "C-x C-d" #'find-file) ;; We have C-x d, you know
 (keymap-global-set "C-x C-g" #'ffap)
 (keymap-global-set "C-x p g" #'grep-find)
 (keymap-global-set "C-x p f" #'my/fd-find-file)

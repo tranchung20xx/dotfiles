@@ -27,12 +27,12 @@ set $volume_limit 200
 font pango:Iosevka 17
 # focus_follows_mouse no
 hide_edge_borders both
-seat seat0 xcursor_theme Adwaita 35
+seat seat0 xcursor_theme "Adwaita" 35
 
-exec --no-startup-id foot --server
+exec foot --server
 
 ### Output configuration
-output "*" bg ~/.config/wallpaper/joline2.png fill subpixel rgb adaptive_sync on scale 1
+output "*" bg ~/.config/wallpaper/joline2.png fill subpixel rgb
 
 # exec swayidle -w \
 #          timeout 300 'swaylock -f -c 000000' \
@@ -150,8 +150,6 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
-include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
-
 # 26-wlr-mirror-mode.conf
 # Screen mirroring setup for sway using wlr-mirror
 # Dependency: https://github.com/Ferdi265/wl-mirror
@@ -194,16 +192,6 @@ input type:pointer {
     # pointer_accel 0
 }
 
-# input type:tablet_tool {
-#     # center align 4:3 tablet to 16:10 screen
-#     map_from_region 0x0.0833 1x0.9167
-# }
-
-# # xp pen gs403 star
-# input "10429:2323:Hanvon_ugee_4_inch_PenTablet_Pen" {
-#     # left_handed enabled
-# }
-
 # 81-float-this-window.conf
 ### tOTALLY ai sLops
 
@@ -235,9 +223,12 @@ for_window [app_id="xarchiver"] floating enable
 for_window [title="Picture-in-Picture"] floating enable, sticky enable
 for_window [window_role="PictureInPicture"] floating enable, sticky enable
 
+# Target xdg-desktop-portal-gtk file dialogs specifically
+for_window [app_id="xdg-desktop-portal-gtk" window_role="GtkFileChooserDialog"] floating enable, resize set 800 600, move position center
+
 # 99-screenshot-mode.conf
 # Dependency: https://github.com/coffeeispower/woomer
-bindsym $mod+x exec ~/.local/bin/woomer
+bindsym $mod+x exec ~/.config/sway/config.d/woomer
 
 set $name $(date +%Y-%m-%d_%H-%M-%S)
 set $var GRIMSHOT_FILENAME_FORMAT
@@ -256,4 +247,6 @@ bindsym $mod+s mode "screenshot"
 
 ################################################################
 
-exec --no-startup-id fcitx5 -d
+# exec ~/.config/sway/config.d/wl-clip-persist --clipboard regular
+
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
