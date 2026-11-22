@@ -32,15 +32,21 @@
   (interactive)
   (unless (executable-find "fd")
     (user-error "fd not found on PATH"))
-  (let* ((default-directory (or (and (fboundp 'project-root)
-                                     (when-let* ((proj (project-current)))
-                                       (project-root proj)))
-                                default-directory))
+  (let* ((files (let ((gc-cons-threshold most-positive-fixnum))
+                  (process-lines "fd" "--type" "f" "--unrestricted"
+                                 "--exclude" ".git" "--color=never"
+                                 "--strip-cwd-prefix"
+                                 "--threads" (number-to-string
+                                              (max 4 (num-processors))))))
+         (table (lambda (string pred action)
+                  (if (eq action 'metadata)
+                      '(metadata (category . file)
+                                 (display-sort-function . identity)
+                                 (cycle-sort-function . identity))
+                    (complete-with-action action files string pred))))
          (choice (completing-read
                   (format "Find file in %s: " default-directory)
-                  (process-lines "fd" "--type" "f" "--hidden" "--exclude" ".git"
-                                 "--color=never" "--strip-cwd-prefix")
-                  nil t)))
+                  table nil t)))
     (unless (string-empty-p choice)
       (find-file (expand-file-name choice default-directory)))))
 

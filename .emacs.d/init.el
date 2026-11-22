@@ -82,8 +82,7 @@
   :bind (:map completion-preview-active-mode-map
          ("C-n" . completion-preview-next-candidate)
          ("C-p" . completion-preview-prev-candidate)
-         ("RET" . completion-preview-insert)
-         ("M-f" . completion-preview-insert-word)))
+         ("RET" . completion-preview-insert)))
 
 (use-package yasnippet
   :hook (after-init . yas-global-mode)
@@ -147,6 +146,7 @@
   :defer t
   :custom
   (ghostel-compile-global-mode t)
+  (ghostel-shell-command-global-mode t)
   (ghostel-compile-global-mode-excluded-modes nil))
 
 (use-package devdocs
