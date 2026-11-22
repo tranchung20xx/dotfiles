@@ -11,14 +11,11 @@
  '(c-ts-indent-offset 4)
  '(c-ts-mode-enable-doxygen t)
  '(column-number-mode t)
- '(company-dabbrev-code-everywhere t)
- '(company-dabbrev-code-ignore-case t)
- '(company-dabbrev-code-other-buffers 'code)
  '(compilation-always-kill t)
  '(compilation-scroll-output t)
+ '(completion-preview-minimum-symbol-length 2)
  '(completion-styles '(flex))
  '(confirm-kill-emacs 'y-or-n-p)
- '(confirm-kill-processes nil)
  '(create-lockfiles nil)
  '(custom-safe-themes
    '("0fdf79447e59da4713181530c28f2cc1ea4733865ad3f0a581bdf0f93b7acaa3"
@@ -36,30 +33,30 @@
  '(dired-omit-files "\\`[.]?#\\|\\`[.][.]?\\'\\|^\\..+$")
  '(dired-recursive-copies 'always)
  '(disabled-command-function 'ignore t)
+ '(display-line-numbers-grow-only t)
+ '(display-line-numbers-width-start t)
  '(duplicate-line-final-position -1)
  '(eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
  '(electric-pair-mode t)
- '(font-lock-maximum-decoration 2)
+ '(fido-mode t)
+ '(gc-cons-threshold (* 32 1024 1024))
+ '(ghostel-shell-command-global-mode t)
  '(global-auto-revert-mode t)
  '(global-auto-revert-non-file-buffers t)
  '(global-display-line-numbers-mode t)
- '(global-eldoc-mode nil)
  '(global-so-long-mode t)
- '(grep-find-command '("rg --no-heading --color=never -nSe ''" . 37))
- '(icomplete-compute-delay 0.05)
+ '(grep-find-command '("rg -uu --no-heading --color=never -nSe ''" . 41))
+ '(icomplete-compute-delay 0.03)
  '(indent-tabs-mode nil)
  '(make-backup-files nil)
  '(minibuffer-electric-default-mode t)
  '(package-selected-packages
-   '(cmake-mode company company-shell d-mode devdocs dired-subtree
-                dtrt-indent ghostel go-mode groovy-mode
-                gruber-darker-theme gtags-mode json-mode magit
-                markdown-mode meson-mode mouse-on-link-p move-text
-                multiple-cursors ninja-mode paredit qml-mode rust-mode
-                typescript-mode yaml-mode yasnippet))
+   '(cape cmake-mode d-mode devdocs dired-subtree dtrt-indent ghostel
+          go-mode groovy-mode gtags-mode json-mode magit markdown-mode
+          meson-mode move-text multiple-cursors ninja-mode paredit
+          qml-mode rust-mode typescript-mode yaml-mode yasnippet))
  '(prog-mode-hook '(whitespace-mode))
  '(ring-bell-function 'ignore)
- '(safe-local-variable-values '((eval when (fboundp 'rainbow-mode) (rainbow-mode 1))))
  '(savehist-mode t)
  '(show-paren-mode t)
  '(tab-width 4)

@@ -4,10 +4,10 @@
 
 ;; Defer GC during startup
 
-(defvar sane--file-name-handler-alist file-name-handler-alist)
-(setq gc-cons-threshold (* 128 1024 1024)
-      gc-cons-percentage 1
-      file-name-handler-alist nil)
+;; (defvar sane--file-name-handler-alist file-name-handler-alist)
+;; (setq gc-cons-threshold (* 128 1024 1024)
+;;       gc-cons-percentage 1
+;;       file-name-handler-alist nil)
 
 (setq user-emacs-directory (expand-file-name "user/" "~/.emacs.d/"))
 (when (boundp 'native-comp-eln-load-path)
@@ -15,18 +15,12 @@
                (expand-file-name "eln-cache/" user-emacs-directory)))
 
 (setq inhibit-splash-screen t
-      frame-resize-pixelwise t
-      frame-inhibit-implied-resize t
       redisplay-skip-fontification-on-input t
-      redisplay-dont-pause t
       window-resize-pixelwise t
       inhibit-compacting-font-caches t
       bidi-inhibit-bpa t
-      pgtk-wait-for-event-timeout 0.001
-      read-process-output-max (* 1024 1024)
-      auto-window-vscroll nil
-      inhibit-startup-echo-area-message user-login-name
-      process-adaptive-read-buffering nil)
+      pgtk-wait-for-event-timeout 0
+      inhibit-startup-echo-area-message user-login-name)
 
 (menu-bar-mode -1)
 (tool-bar-mode -1)

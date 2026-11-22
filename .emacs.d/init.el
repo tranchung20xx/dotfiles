@@ -3,21 +3,16 @@
 ;;  https://github.com/rexim/dotfiles
 
 (setq native-comp-async-report-warnings-errors 'silent
-        native-comp-compiler-options '("-O2" "-mtune=znver4" "-march=znver4" "-g0" "-fno-omit-frame-pointer")
-        native-comp-driver-options   '("-Wl,-z,pack-relative-relocs" "-Wl,-O2" "-Wl,--as-needed")
-        package-native-compile t)
+      native-comp-compiler-options '("-O2" "-mtune=znver4" "-march=znver4" "-g0" "-fno-omit-frame-pointer")
+      native-comp-driver-options   '("-Wl,-z,pack-relative-relocs" "-Wl,-O2" "-Wl,--as-needed")
+      package-native-compile t)
 
 (use-package emacs
   :ensure nil
   :config
   (load custom-file 'noerror 'nomessage)
-
   :hook
-  (before-save . delete-trailing-whitespace)
-  (emacs-startup . (lambda ()
-                     (setq gc-cons-threshold (* 128 1024 1024) ; 128MB — avoids GC during Magit diffs
-                           gc-cons-percentage 0.1
-                           file-name-handler-alist (delete-dups (append file-name-handler-alist sane--file-name-handler-alist))))))
+  (before-save . delete-trailing-whitespace))
 
 (use-package compile
   :ensure nil
@@ -27,10 +22,13 @@
                '("\\([^()\n]+\\)(\\([0-9]+\\)\\(,\\([0-9]+\\)\\)?) \\(Warning:\\)?" 1 2 (4) (5))))
 
 (use-package icomplete
-  :ensure nil
-  :hook (after-init . fido-mode))
+  :ensure nil)
 
 (when (file-directory-p "~/.emacs.d/misc")
+  (use-package my-misc
+    :ensure nil
+    :load-path "~/.emacs.d/misc")
+
   (use-package gruber-darker-theme
     :ensure nil
     :load-path "~/.emacs.d/misc"
@@ -63,21 +61,29 @@
   :hook ((emacs-lisp-mode lisp-mode common-lisp-mode clojure-mode scheme-mode racket-mode)
          . paredit-mode))
 
-(use-package company
-  :hook (after-init . global-company-mode)
-  :custom
-  (company-idle-delay 0.3)          ; don't trigger on every keystroke
-  (company-minimum-prefix-length 2) ; wait for at least 2 chars
-  (company-dabbrev-downcase nil)    ; skip expensive case folding
-  (company-dabbrev-ignore-case t)
+(use-package cape
+  :defer t
+  :hook ((completion-at-point-functions . cape-file)
+         (completion-at-point-functions . cape-dabbrev)
+         (eglot-managed-mode . my/eglot-capf-setup))
   :config
-  ;; Disable company in Magit buffers — it causes significant lag
-  (add-hook 'magit-mode-hook (lambda () (company-mode -1))))
+  (defun my/eglot-capf-setup ()
+    (setq-local completion-at-point-functions
+                (list (cape-capf-super
+                       #'eglot-completion-at-point
+                       #'cape-dabbrev
+                       #'cape-keyword)
+                      #'cape-file))))
 
-(use-package company-shell
-  :after company
-  :config
-  (add-to-list 'company-backends '(company-shell company-shell-env company-fish-shell)))
+
+(use-package completion-preview
+  :ensure nil
+  :hook (after-init . global-completion-preview-mode)
+  :bind (:map completion-preview-active-mode-map
+         ("C-n" . completion-preview-next-candidate)
+         ("C-p" . completion-preview-prev-candidate)
+         ("RET" . completion-preview-insert)
+         ("M-f" . completion-preview-insert-word)))
 
 (use-package yasnippet
   :hook (after-init . yas-global-mode)
@@ -139,17 +145,12 @@
 
 (use-package ghostel
   :defer t
-  :hook (after-init . ghostel-compile-global-mode)
   :custom
+  (ghostel-compile-global-mode t)
   (ghostel-compile-global-mode-excluded-modes nil))
 
 (use-package devdocs
   :defer t)
-
-(when (file-directory-p "~/.emacs.d/misc")
-  (use-package my-misc
-    :ensure nil
-    :load-path "~/.emacs.d/misc"))
 
 (provide 'init)
 ;;; init.el ends here
