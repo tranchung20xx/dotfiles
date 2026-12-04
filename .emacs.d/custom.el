@@ -4,9 +4,9 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(auth-source-save-behavior nil)
  '(auto-revert-verbose nil)
  '(auto-save-list-file-prefix nil)
+ '(bidi-paragraph-direction 'left-to-right)
  '(c-basic-offset 4)
  '(c-ts-indent-offset 4)
  '(c-ts-mode-enable-doxygen t)
@@ -17,11 +17,6 @@
  '(completion-styles '(flex))
  '(confirm-kill-emacs 'y-or-n-p)
  '(create-lockfiles nil)
- '(custom-safe-themes
-   '("0fdf79447e59da4713181530c28f2cc1ea4733865ad3f0a581bdf0f93b7acaa3"
-     "71db67ea6e739968ca6d8a6d16cf86afd7dda23d129c8eeec98077f66a13d637"
-     "09276f492e8e604d9a0821ef82f27ce58b831f90f49f986b4d93a006c12dbcdb"
-     default))
  '(delete-by-moving-to-trash t)
  '(delete-selection-mode t)
  '(dired-auto-revert-buffer 'dired-directory-changed-p)
@@ -34,11 +29,8 @@
  '(dired-recursive-copies 'always)
  '(disabled-command-function 'ignore t)
  '(display-line-numbers-type 'relative)
- '(display-line-numbers-width-start t)
  '(duplicate-line-final-position -1)
- '(eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
- '(electric-pair-mode t)
- '(fido-mode t)
+  '(fido-mode t)
  '(gc-cons-threshold (* 32 1024 1024))
  '(global-auto-revert-mode t)
  '(global-auto-revert-non-file-buffers t)
@@ -48,19 +40,21 @@
  '(icomplete-compute-delay 0.03)
  '(indent-tabs-mode nil)
  '(make-backup-files nil)
- '(minibuffer-electric-default-mode t)
  '(package-selected-packages
    '(cape cmake-mode d-mode devdocs dired-subtree dtrt-indent ghostel
           go-mode groovy-mode gtags-mode json-mode magit markdown-mode
-          meson-mode move-text multiple-cursors ninja-mode paredit
-          qml-mode rust-mode typescript-mode yaml-mode yasnippet))
+          meson-mode minuet move-text multiple-cursors ninja-mode
+          paredit qml-mode rust-mode typescript-mode yaml-mode
+          yasnippet))
  '(prog-mode-hook '(whitespace-mode))
  '(ring-bell-function 'ignore)
+ '(safe-local-variable-directories '("~/Programming/"))
  '(savehist-mode t)
  '(show-paren-mode t)
  '(tab-width 4)
  '(text-mode-hook '(whitespace-mode text-mode-hook-identify))
  '(treesit-enabled-modes t)
+ '(use-package-always-ensure t)
  '(use-short-answers t)
  '(warning-suppress-types '((files)))
  '(whitespace-style

@@ -24,7 +24,7 @@ set $menu fuzzel
 set $volume_step 2
 set $volume_limit 200
 
-font pango:Iosevka 17
+font pango:Iosevka 16
 # focus_follows_mouse no
 hide_edge_borders both
 seat seat0 xcursor_theme "Adwaita" 35
