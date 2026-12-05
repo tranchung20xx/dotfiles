@@ -198,7 +198,7 @@
   ;; of 512, serves as an good starting point to estimate your computing
   ;; power. Once you have a reliable estimate of your local computing power,
   ;; you should adjust the context window to a larger value.
-  (setq minuet-context-window 512)
+  (setq minuet-context-window 1024)
   (plist-put minuet-openai-fim-compatible-options :end-point "http://localhost:8012/v1/completions")
   ;; an arbitrary non-null environment variable as placeholder
   ;; For Windows users, TERM may not be present in environment variables.
@@ -221,9 +221,7 @@
              (plist-get ctx :language-and-tab)
              (plist-get ctx :before-cursor)
              (plist-get ctx :after-cursor)))
-   :template)
-
-  (minuet-set-optional-options minuet-openai-fim-compatible-options :max_tokens 56))
+   :template))
 
 (provide 'init)
 ;;; init.el ends here

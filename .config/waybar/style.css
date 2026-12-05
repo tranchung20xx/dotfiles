@@ -207,6 +207,10 @@ label:focus {
     color: #2a5c45;
 }
 
+#wireplumber:hover {
+    background-color: #a37800;
+}
+
 #custom-media {
     background-color: #66cc99;
     color: #2a5c45;
