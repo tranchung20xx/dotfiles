@@ -5,7 +5,7 @@
     "position": "bottom",
     // "height": 36,
     // "width": 1280,
-    "spacing": 6,
+    // "spacing": 6,
 
     "modules-left": [
         "sway/workspaces",
@@ -18,8 +18,8 @@
     // ],
 
     "modules-right": [
-        "idle_inhibitor",
         "tray",
+        "idle_inhibitor",
         "wireplumber",
         "network",
         "power-profiles-daemon",
@@ -37,51 +37,34 @@
         "format": "{name}"
     },
 
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "󰌾",
-            "unlocked": "󰿆"
-        }
-    },
-
-    "sway/window": {
-        "max-length": 60
-    },
-
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },
 
     "sway/scratchpad": {
-        "format": "Krothefti: {count}",
+        "format": "SCRATCH: {count}",
         "show-empty": false,
-        "format-icons": [
-            "",
-            "󰉋"
-        ],
-        "tooltip": true,
-        "tooltip-format": "{app}: {title}"
+        "tooltip": false
     },
 
     "idle_inhibitor": {
         "format": "{icon}",
+        "tooltip": false,
         "format-icons": {
-            "activated": "󰈈",
-            "deactivated": "󰈉"
+            "activated": "IDLE: ON",
+            "deactivated": "IDLE: OFF"
         }
     },
 
     "tray": {
         "icon-size": 26,
-        "spacing": 10
+        "spacing": 12
     },
 
     "clock": {
         "interval": 60,
-        "format-alt": "{:%Y-%m-%d}",
+        "format": "TIME: {:%H:%M}",
+        "format-alt": "DATE: {:%Y-%m-%d}",
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
@@ -99,32 +82,25 @@
     },
 
     "cpu": {
-        "format": "{usage}% ",
+        "format": "CPU: {usage}%",
         "tooltip": false
     },
 
     "memory": {
-        "format": "{}% "
+        "format": "MEM: {}%",
+        "tooltip": true,
+        "tooltip-format": "{used:0.1f}GiB / {total:0.1f}GiB"
     },
 
     "temperature": {
         "critical-threshold": 80,
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": [
-            "",
-            "",
-            "",
-            ""
-        ]
+        "format": "TEMP: {temperatureC}°C",
+        "tooltip": false
     },
 
     "backlight": {
-        "format": "{percent}% {icon}",
-        "format-icons": [
-            "󰃞",
-            "󰃟",
-            "󰃠"
-        ]
+        "format": "BRI: {percent}%",
+        "tooltip": false
     },
 
     "battery": {
@@ -132,70 +108,42 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% 󰂄",
-        "format-plugged": "{capacity}% 󰚥",
-        "format-alt": "{time} {icon}",
-        "format-icons": [
-            "󰁺",
-            "󰁻",
-            "󰁼",
-            "󰁽",
-            "󰁾",
-            "󰁿",
-            "󰂀",
-            "󰂁",
-            "󰂂",
-            "󰁹"
-        ]
-    },
-
-    "battery#bat2": {
-        "bat": "BAT2"
+        "format": "BAT: {capacity}%",
+        "format-full": "BAT: FULL",
+        "format-charging": "CHG: {capacity}%",
+        "format-plugged": "PLG: {capacity}%",
+        "format-alt": "BAT: {time}",
+        "tooltip": false
     },
 
     "power-profiles-daemon": {
         "format": "{icon}",
-        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-        "tooltip": true,
+        "tooltip": false,
         "format-icons": {
-            "default": "󰓅",
-            "performance": "󱐋",
-            "balanced": "󰗑",
-            "power-saver": "󰌪"
+            "default": "DEF",
+            "performance": "PRF",
+            "balanced": "BAL",
+            "power-saver": "SAV"
         }
     },
 
     "network": {
-        "format-wifi": "{essid} ({signalStrength}%) 󰖩",
-        "format-ethernet": "{ipaddr}/{cidr} 󰈀",
-        "tooltip-format": "{ifname} via {gwaddr} 󰈀",
-        "format-linked": "{ifname} (No IP) 󰈀",
-        "format-disconnected": "Disconnected 󰖪",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-wifi": "WIFI: {essid} ({signalStrength}%)",
+        "format-ethernet": "ETH: {ipaddr}",
+        "format-linked": "ETH: NO IP",
+        "format-disconnected": "NET: OFF",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip": false
     },
 
     "wireplumber": {
-        "format": "{volume}% {icon} {format_source}",
-        "format-bluetooth": "{volume}% {icon} 󰂯 {format_source}",
-        "format-bluetooth-muted": "󰝟 {icon} 󰂯 {format_source}",
-        "format-muted": "󰝟 {format_source}",
-        "format-source": "{volume}% 󰍬",
-        "format-source-muted": "󰍭",
-        "format-icons": {
-            "headphone": "󰋋",
-            "hands-free": "󰋎",
-            "headset": "󰋎",
-            "phone": "󰏲",
-            "portable": "󰏲",
-            "car": "󰄋",
-            "default": [
-                "󰕿",
-                "󰖀",
-                "󰕾"
-            ]
-        },
+        "format": "VOL: {volume}% {format_source}",
+        "format-bluetooth": "VOL: {volume}% (BT) {format_source}",
+        "format-bluetooth-muted": "VOL: MUTE (BT) {format_source}",
+        "format-muted": "VOL: MUTE {format_source}",
+        "format-source": "MIC: {volume}%",
+        "format-source-muted": "MIC: MUTE",
+        "tooltip": false,
         "on-click": "pavucontrol"
     }
 }
