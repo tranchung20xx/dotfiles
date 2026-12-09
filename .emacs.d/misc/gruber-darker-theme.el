@@ -312,9 +312,6 @@
    `(mode-line-inactive ((t ,(list :background gruber-darker-bg+1
                                    :foreground gruber-darker-quartz))))
 
-   ;; Neo Dir
-   `(neo-dir-link-face ((t (:foreground ,gruber-darker-niagara))))
-
    ;; Org Mode
    `(org-agenda-structure ((t (:foreground ,gruber-darker-niagara))))
    `(org-column ((t (:background ,gruber-darker-bg-1))))
@@ -393,25 +390,6 @@
    `(term-color-cyan ((t (:foreground ,gruber-darker-quartz :background ,gruber-darker-quartz))))
    `(term-color-white ((t (:foreground ,gruber-darker-fg :background ,gruber-darker-white))))
 
-   ;; ghostel
-   `(ghostel-color-black ((t (:foreground ,gruber-darker-bg+3))))
-   `(ghostel-color-red ((t (:foreground ,gruber-darker-red-1))))
-   `(ghostel-color-green ((t (:foreground ,gruber-darker-green))))
-   `(ghostel-color-yellow ((t (:foreground ,gruber-darker-brown))))
-   `(ghostel-color-blue ((t (:foreground ,gruber-darker-niagara-1))))
-   `(ghostel-color-magenta ((t (:foreground ,gruber-darker-wisteria))))
-   `(ghostel-color-cyan ((t (:foreground ,gruber-darker-quartz))))
-   `(ghostel-color-white ((t (:foreground ,gruber-darker-fg))))
-
-   `(ghostel-color-bright-black ((t (:foreground ,gruber-darker-bg+4))))
-   `(ghostel-color-bright-red ((t (:foreground ,gruber-darker-red+1))))
-   `(ghostel-color-bright-green ((t (:foreground ,gruber-darker-green))))
-   `(ghostel-color-bright-yellow ((t (:foreground ,gruber-darker-yellow))))
-   `(ghostel-color-bright-blue ((t (:foreground ,gruber-darker-niagara))))
-   `(ghostel-color-bright-magenta ((t (:foreground ,gruber-darker-wisteria))))
-   `(ghostel-color-bright-cyan ((t (:foreground ,gruber-darker-quartz))))
-   `(ghostel-color-bright-white ((t (:foreground ,gruber-darker-white))))
-
    ;; company-mode
    `(company-tooltip ((t (:foreground ,gruber-darker-fg :background ,gruber-darker-bg+1))))
    `(company-tooltip-annotation ((t (:foreground ,gruber-darker-brown :background ,gruber-darker-bg+1))))
@@ -424,6 +402,18 @@
    `(company-scrollbar-bg ((t (:background ,gruber-darker-bg+2))))
    `(company-preview ((t (:background ,gruber-darker-green))))
    `(company-preview-common ((t (:foreground ,gruber-darker-green :background ,gruber-darker-bg-1))))
+
+   ;; Corfu
+   `(corfu-default ((t (:foreground ,gruber-darker-fg :background ,gruber-darker-bg+1))))
+   `(corfu-current ((t (:foreground ,gruber-darker-fg :background ,gruber-darker-bg-1))))
+   `(corfu-bar ((t (:background ,gruber-darker-bg-1))))
+   `(corfu-border ((t (:background ,gruber-darker-bg+2))))
+   `(corfu-annotations ((t (:foreground ,gruber-darker-brown))))
+   `(corfu-deprecated ((t (:foreground ,gruber-darker-quartz :strike-through t))))
+   `(corfu-echo ((t (:foreground ,gruber-darker-quartz))))
+   `(corfu-indexed ((t (:foreground ,gruber-darker-niagara :background ,gruber-darker-bg+1))))
+   `(corfu-mouse ((t (:background ,gruber-darker-bg-1))))
+   `(corfu-popupinfo ((t (:foreground ,gruber-darker-fg :background ,gruber-darker-bg+1))))
 
    ;; Proof General
    `(proof-locked-face ((t (:background ,gruber-darker-niagara-2))))

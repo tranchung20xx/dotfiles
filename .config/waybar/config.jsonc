@@ -42,7 +42,7 @@
     },
 
     "sway/scratchpad": {
-        "format": "SCRATCH: {count}",
+        "format": "S: {count}",
         "show-empty": false,
         "tooltip": false
     },
@@ -57,7 +57,7 @@
     },
 
     "tray": {
-        "icon-size": 26,
+        "icon-size": 25,
         "spacing": 12
     },
 

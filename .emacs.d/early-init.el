@@ -3,18 +3,8 @@
 
 ;;; Startup performance: defer GC and file-name-handler during init
 
-(setq gc-cons-threshold most-positive-fixnum  ; suppress GC at startup
+(setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 1)
-
-(defvar my/file-name-handler-alist-saved file-name-handler-alist)
-(setq file-name-handler-alist nil)
-
-(defun my/restore-startup-optimizations ()
-  "Restore sane GC and file-name-handler settings after startup."
-  (setq gc-cons-percentage 0.1
-        file-name-handler-alist my/file-name-handler-alist-saved))
-
-(add-hook 'emacs-startup-hook #'my/restore-startup-optimizations)
 
 ;;; Redirect runtime data out of the source tree
 
@@ -44,7 +34,6 @@
 ;;; Startup misc
 
 (setq inhibit-startup-screen t
-      inhibit-compacting-font-caches t
       bidi-inhibit-bpa t)
 
 (when (boundp 'pgtk-wait-for-event-timeout)
@@ -58,5 +47,5 @@
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 (package-initialize)
 
-;; (provide 'early-init)
+(provide 'early-init)
 ;;; early-init.el ends here

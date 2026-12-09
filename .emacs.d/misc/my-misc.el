@@ -12,6 +12,7 @@
 (keymap-global-set "C-x C-g" #'ffap)
 (keymap-global-set "C-x p g" #'grep-find)
 (keymap-global-set "C-x p f" #'my/fd-find-file)
+(keymap-global-set "C-x C-b" 'ibuffer)
 
 (keymap-global-set "C-,"  #'duplicate-dwim)
 (keymap-global-set "M-u"  #'upcase-dwim)
