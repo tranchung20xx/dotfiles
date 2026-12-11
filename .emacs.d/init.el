@@ -45,7 +45,7 @@
 ;;; Build / Compilation
 
 (use-package compile
-  :bind ("M-C-g" . recompile)
+  :bind ("C-x p r" . recompile)
   :config
   ;; Match: file(line,col) [Warning:]
   (add-to-list 'compilation-error-regexp-alist
